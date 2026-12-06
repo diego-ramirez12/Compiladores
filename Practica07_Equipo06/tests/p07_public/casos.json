@@ -1,0 +1,194 @@
+[
+  {
+    "file": "01_vacio.mc",
+    "valid": true,
+    "types": [],
+    "empty_code": true
+  },
+  {
+    "file": "02_comentarios.mc",
+    "valid": true,
+    "types": [],
+    "empty_code": true
+  },
+  {
+    "file": "03_bloques_vacios.mc",
+    "valid": true,
+    "types": [],
+    "empty_code": true
+  },
+  {
+    "file": "04_sin_inicializador.mc",
+    "valid": true,
+    "types": [
+      "int",
+      "bool"
+    ],
+    "empty_code": true
+  },
+  {
+    "file": "05_literales.mc",
+    "valid": true,
+    "types": []
+  },
+  {
+    "file": "06_aritmetica.mc",
+    "valid": true,
+    "types": [
+      "int",
+      "int"
+    ]
+  },
+  {
+    "file": "07_relaciones.mc",
+    "valid": true,
+    "types": []
+  },
+  {
+    "file": "08_igualdad.mc",
+    "valid": true,
+    "types": []
+  },
+  {
+    "file": "09_asignacion.mc",
+    "valid": true,
+    "types": [
+      "int"
+    ]
+  },
+  {
+    "file": "10_shadowing.mc",
+    "valid": true,
+    "types": [
+      "int",
+      "bool"
+    ]
+  },
+  {
+    "file": "11_hermanos.mc",
+    "valid": true,
+    "types": [
+      "int",
+      "int"
+    ]
+  },
+  {
+    "file": "12_if.mc",
+    "valid": true,
+    "types": [
+      "int"
+    ]
+  },
+  {
+    "file": "13_if_else.mc",
+    "valid": true,
+    "types": [
+      "bool"
+    ]
+  },
+  {
+    "file": "14_while.mc",
+    "valid": true,
+    "types": [
+      "int"
+    ]
+  },
+  {
+    "file": "15_inicializador_en_ciclo.mc",
+    "valid": true,
+    "types": [
+      "int",
+      "int"
+    ]
+  },
+  {
+    "file": "16_control_anidado.mc",
+    "valid": true,
+    "types": [
+      "int",
+      "int"
+    ]
+  },
+  {
+    "file": "17_and_valor.mc",
+    "valid": true,
+    "types": [
+      "bool",
+      "bool",
+      "bool"
+    ]
+  },
+  {
+    "file": "18_or_valor.mc",
+    "valid": true,
+    "types": [
+      "bool",
+      "bool"
+    ]
+  },
+  {
+    "file": "19_and_division.mc",
+    "valid": true,
+    "types": [
+      "bool"
+    ]
+  },
+  {
+    "file": "20_or_division.mc",
+    "valid": true,
+    "types": []
+  },
+  {
+    "file": "21_logicos_anidados.mc",
+    "valid": true,
+    "types": [
+      "bool",
+      "bool",
+      "bool"
+    ]
+  },
+  {
+    "file": "22_condicion_logica_ciclo.mc",
+    "valid": true,
+    "types": [
+      "int"
+    ]
+  },
+  {
+    "file": "23_autoinicializador.mc",
+    "valid": true,
+    "types": [
+      "int",
+      "int"
+    ]
+  },
+  {
+    "file": "24_orden_evaluacion.mc",
+    "valid": true,
+    "types": []
+  },
+  {
+    "file": "25_error_lexico.mc",
+    "valid": false
+  },
+  {
+    "file": "26_error_sintactico.mc",
+    "valid": false
+  },
+  {
+    "file": "27_error_tipos.mc",
+    "valid": false
+  },
+  {
+    "file": "28_error_cortocircuito.mc",
+    "valid": false
+  },
+  {
+    "file": "29_error_duplicado.mc",
+    "valid": false
+  },
+  {
+    "file": "30_error_independientes.mc",
+    "valid": false
+  }
+]
