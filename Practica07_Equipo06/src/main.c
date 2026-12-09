@@ -29,8 +29,7 @@ int main(int argc, char *argv[])
         fprintf(
             stderr,
             "Error: no se pudo abrir el archivo '%s'.\n",
-            argv[1]
-        );
+            argv[1]);
 
         return 2;
     }
@@ -39,8 +38,7 @@ int main(int argc, char *argv[])
     {
         fprintf(
             stderr,
-            "Error: no se pudo inicializar el lexer.\n"
-        );
+            "Error: no se pudo inicializar el lexer.\n");
         fclose(file);
         return 2;
     }
@@ -49,8 +47,7 @@ int main(int argc, char *argv[])
     {
         fprintf(
             stderr,
-            "Error: no se pudo inicializar el parser.\n"
-        );
+            "Error: no se pudo inicializar el parser.\n");
         parser_destroy(&parser);
         lexer_destroy(&lexer);
         fclose(file);
@@ -64,8 +61,7 @@ int main(int argc, char *argv[])
     {
         fprintf(
             stderr,
-            "Error interno durante el analisis sintactico.\n"
-        );
+            "Error interno durante el analisis sintactico.\n");
 
         ast_destroy(root);
         parser_destroy(&parser);
@@ -98,28 +94,30 @@ int main(int argc, char *argv[])
 
     semantic_status = semantic_analyze(&analyzer, root);
     if (semantic_status == SEMANTIC_OK)
-{
-    IRProgram *program = NULL;
+    {
+        IRProgram *program = NULL;
 
-    IRStatus ir_status = ir_generate(root, &program);
+        IRStatus ir_status = ir_generate(root, &program);
 
-    if (ir_status == IR_OK)
-        ir_status = ir_write(stdout, program);
+        if (ir_status == IR_OK)
+            ir_status = ir_write(stdout, program);
 
-    if (ir_status == IR_OK) {
-        exit_code = 0;
-    } else {
-        fprintf(
-            stderr,
-            "Error interno de IR: %s.\n",
-            ir_status_message(ir_status)
-        );
+        if (ir_status == IR_OK)
+        {
+            exit_code = 0;
+        }
+        else
+        {
+            fprintf(
+                stderr,
+                "Error interno de IR: %s.\n",
+                ir_status_message(ir_status));
 
-        exit_code = 2;
+            exit_code = 2;
+        }
+
+        ir_destroy(program);
     }
-
-    ir_destroy(program);
-}
     else if (semantic_status == SEMANTIC_INVALID)
     {
         exit_code = 1;

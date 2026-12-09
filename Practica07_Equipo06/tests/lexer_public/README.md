@@ -20,8 +20,9 @@ lexer_test
 
 y posteriormente ejecuta:
 
-```text
-bash tests/lexer_public/run_public_tests.sh ./lexer_test
+
+```bash
+sh tests/lexer_public/run_public_tests.sh ./lexer_test
 ```
 
 El script compara la salida producida para cada archivo de `inputs/` con el archivo correspondiente dentro de `expected/`.
@@ -63,7 +64,10 @@ El script compara la salida producida para cada archivo de `inputs/` con el arch
 
 En este proyecto se conservan las diez pruebas públicas de la Práctica 1 y las trece pruebas públicas incorporadas en la Práctica 2, para un total de 23 casos de regresión del lexer.
 
-Estas pruebas permiten comprobar que la nueva interfaz incremental utilizada en la Práctica 3 no altere el reconocimiento de tokens, lexemas ni posiciones desarrollado anteriormente.
+Estas pruebas permiten comprobar que la interfaz incremental incorporada
+en la Práctica 3 y la integración del parser, el AST, el analizador
+semántico y el generador de código intermedio no alteren el reconocimiento
+de tokens, lexemas ni posiciones desarrollado anteriormente.
 
 Las pruebas propias del lexer se conservan por separado en:
 
@@ -71,4 +75,13 @@ Las pruebas propias del lexer se conservan por separado en:
 tests/lexer_custom/
 ```
 
-Las pruebas públicas y propias del lexer forman parte de la validación de regresión del proyecto y no sustituyen las pruebas correspondientes al parser de la Práctica 3.
+Las 23 pruebas públicas del lexer forman parte de la validación de
+regresión del proyecto y se ejecutan mediante `make test-lexer`
+o `make test-all`.
+
+Las pruebas propias del lexer se conservan como referencia de las
+prácticas anteriores, ya que el Makefile actual no incluye un objetivo
+específico para ejecutarlas automáticamente.
+
+Estas pruebas no sustituyen las correspondientes al análisis sintáctico,
+semántico ni a la generación de código intermedio.

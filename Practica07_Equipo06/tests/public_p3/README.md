@@ -5,14 +5,15 @@
 Desde la raíz del proyecto del equipo:
 
 ```text
-sh tests/public/run_public_tests.sh
+sh tests/public_p3/run_public_tests.sh ./ruta/al/minic_p03
 ```
 
-También puede indicarse otra ruta para el ejecutable:
+El ejecutor requiere un compilador compatible con el contrato
+de salida de la Práctica 3.
 
-```text
-sh tests/public/run_public_tests.sh ./ruta/al/minic
-```
+La versión actual del compilador (P07) genera código intermedio
+y realiza validaciones semánticas adicionales, por lo que sus
+resultados pueden diferir de los esperados en estas pruebas.
 
 ## Qué comprueban
 
@@ -63,3 +64,18 @@ gramática, la recuperación ni la administración de memoria. Cada equipo debe
 diseñar e incluir pruebas propias. Durante la evaluación podrán usarse casos
 adicionales que respeten los requisitos publicados.
 
+En la Práctica 3, los programas sintácticamente correctos producían
+el siguiente mensaje:
+
+```text
+Programa sintacticamente correcto.
+```
+
+En la Práctica 7, el compilador también realiza el análisis semántico,
+la verificación de tipos y la generación de código intermedio.
+
+Debido a estos cambios, las pruebas originales de P03 no forman
+parte de `make test` ni de `make test-all`.
+
+Este directorio se conserva como referencia y respaldo de las
+prácticas anteriores.

@@ -3,19 +3,24 @@
 Estas pruebas comprueban una parte mínima de la especificación. No sustituyen las
 pruebas que cada equipo debe diseñar.
 
+Este directorio conserva las 12 pruebas públicas de la Práctica 4 como
+referencia de la construcción e impresión del AST de MiniC.
+
+Se mantienen las entradas y los resultados esperados originales.
 ## Ejecución
 
 Desde la raíz del proyecto:
 
 ```text
-sh tests/public/run_public_tests.sh
+sh tests/public_p4/run_public_tests.sh ./ruta/al/minic_p04
 ```
 
-También puede indicarse la ruta del ejecutable:
+El ejecutor requiere un compilador compatible con el contrato
+de salida de la Práctica 4.
 
-```text
-sh tests/public/run_public_tests.sh ./minic
-```
+La versión actual del compilador (P07) genera código intermedio
+en lugar de imprimir el AST con el formato canónico, por lo que
+sus resultados pueden diferir de los esperados en estas pruebas.
 
 ## Qué verifican
 
@@ -41,6 +46,17 @@ impresión, precedencia, negación, paréntesis, condicionales, ciclos, bloques 
 clases de error. La evaluación puede utilizar otros casos que se encuentren dentro
 de los requisitos publicados.
 
-Si la organización de su proyecto es diferente, pueden copiar `tests/public/` a
+Si la organización de su proyecto es diferente, pueden copiar `tests/public_p4/` a
 la ubicación equivalente o pasar al script la ruta correcta del ejecutable.
+
+En la Práctica 4, los programas válidos producían la impresión canónica del AST.
+
+En la Práctica 7, la salida normal del compilador corresponde a la representación
+intermedia, organizada en las secciones `.variables` y `.code`.
+
+Debido a los cambios en el contrato de salida y a la incorporación del análisis
+semántico, las pruebas originales de P04 no forman parte de `make test`
+ni de `make test-all`.
+
+Este directorio se conserva como referencia y respaldo de las prácticas anteriores.
 

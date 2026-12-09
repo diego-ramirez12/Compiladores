@@ -25,6 +25,10 @@ Este archivo registra los cambios relevantes realizados durante el desarrollo in
 - Se incorporaron las 30 pruebas públicas de la Práctica 7 dentro de `tests/p07_public/`.
 - Se agregaron cinco pruebas propias de generación de código intermedio dentro de `tests/ir_custom/`.
 - Se incorporaron los objetivos `make test-p07-public` y `make test-ir-custom` al `Makefile`.
+- Se agregó el archivo `tests/ir_custom/README.md` para documentar las cinco pruebas propias de generación de código intermedio, sus objetivos, resultados esperados y mecanismos de comprobación.
+- Se incorporó una sección de representación intermedia al `README.md` principal para describir las estructuras utilizadas y la numeración de variables internas, temporales y etiquetas.
+- Se agregó una sección de alcance y limitaciones al `README.md` principal.
+- Se incorporó el archivo `reporte.pdf` con la documentación de la implementación, las pruebas, los resultados y las dificultades encontradas durante el desarrollo de la práctica.
 
 ### Modificado
 
@@ -42,6 +46,13 @@ Este archivo registra los cambios relevantes realizados durante el desarrollo in
 - Se actualizó el `Makefile` para incluir los archivos del módulo `ir` durante la compilación.
 - Se incorporaron las pruebas públicas y propias de P07 al objetivo `make test-all`.
 - Se actualizó el `README.md` para documentar la generación de código intermedio, la estructura del proyecto y las pruebas realizadas.
+- Se actualizó el archivo `tests/README.md` para documentar las pruebas públicas de P06 y P07, las pruebas propias de IR y la compatibilidad con las prácticas anteriores.
+- Se actualizaron los archivos `tests/public/README.md` y `tests/p06_public/README.md` para documentar su uso como pruebas de regresión y el contrato de salida de P07.
+- Se actualizaron las instrucciones de ejecución de las pruebas públicas de P07 para utilizar las rutas internas del proyecto.
+- Se actualizó la documentación de las pruebas de regresión del lexer para aclarar su alcance y ejecución mediante el `Makefile`.
+- Se actualizaron los archivos `tests/public_p3/README.md` y `tests/public_p4/README.md` para documentar su conservación como referencia de las prácticas anteriores.
+- Se actualizaron los árboles de directorios y las instrucciones de limpieza del proyecto.
+- Se actualizaron los resultados documentados de las pruebas funcionales y de memoria correspondientes a P07.
 
 ### Corregido
 
@@ -62,6 +73,12 @@ Este archivo registra los cambios relevantes realizados durante el desarrollo in
 - Se verificó la implementación mediante las 30 pruebas públicas de P07 y las cinco pruebas propias de generación de código intermedio, sin fallos.
 - Se comprobaron las 24 pruebas públicas de P05, las 24 pruebas públicas de P06, las 23 pruebas de regresión del lexer, las cuatro pruebas unitarias y las siete pruebas propias del análisis semántico, sin fallos.
 - Se verificó mediante Valgrind la liberación de memoria en programas con estructuras de control anidadas, operadores lógicos anidados y errores semánticos independientes, obteniendo un total de 356 reservas, 356 liberaciones y 0 errores de memoria.
+- Se corrigieron las referencias al mensaje de éxito de las prácticas anteriores en la documentación de las pruebas activas.
+- Se corrigieron las rutas de ejecución documentadas en los README de las pruebas públicas.
+- Se corrigió la documentación de los casos con incompatibilidades de tipos heredados de P05.
+- Se aclaró la diferencia entre las pruebas activas de regresión y las pruebas conservadas como referencia histórica.
+- Se actualizó el total documentado de pruebas incluidas en `make test-all`, obteniendo 117 pruebas correctas y 0 fallidas.
+
 
 ## Práctica 6 — Verificación de tipos de MiniC
 

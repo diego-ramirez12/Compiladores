@@ -52,6 +52,7 @@ La estructura principal del proyecto es:
 ```text
 Practica07_Equipo06/
 ├── README.md
+├── reporte.pdf
 ├── CHANGELOG.md
 ├── Makefile
 ├── include/
@@ -96,6 +97,8 @@ Practica07_Equipo06/
     ├── p07_public/
     ├── semantic_custom/
     ├── ir_custom/
+    │   ├── README.md
+    │   └── run_custom_tests.sh
     ├── public_p4/
     ├── public_p3/
     ├── ast_custom/
@@ -238,6 +241,40 @@ Los ámbitos de la tabla de símbolos también utilizan arreglos dinámicos.
 La infraestructura de código intermedio utiliza almacenamiento dinámico para administrar las variables internas, los temporales y las instrucciones generadas.
 
 No se establece un límite fijo pequeño para la cantidad de declaraciones, sentencias o instrucciones.
+
+## Representación intermedia
+
+La representación intermedia se almacena mediante la estructura `IRProgram`,
+que administra las variables internas, los temporales y las instrucciones
+generadas durante el recorrido del AST.
+
+Las principales estructuras utilizadas son:
+
+| Estructura | Descripción |
+|---|---|
+| `IRProgram` | Almacena los metadatos y las instrucciones de la IR. |
+| `IROperand` | Representa literales enteros, booleanos, variables internas y temporales. |
+| `IRInstruction` | Representa una instrucción mediante su operación, destino, operandos o etiqueta. |
+| `IRGenerator` | Contiene el programa de IR y la tabla de símbolos auxiliar del generador. |
+
+Para identificar las operaciones se utiliza la enumeración `IROpcode`,
+mientras que `IROperandKind` permite distinguir las clases de operandos.
+
+Se utilizan tres contadores independientes:
+
+- `variable_count`: identifica las variables internas;
+- `temporary_count`: identifica los temporales;
+- `label_count`: identifica las etiquetas.
+
+Los contadores comienzan en cero y sus identificadores no se reutilizan
+durante la generación de código intermedio.
+
+Las variables se numeran según el orden de sus declaraciones dentro del AST,
+mientras que los temporales y las etiquetas se numeran conforme se generan.
+
+La función `ir_emit()` valida y almacena las instrucciones dentro de
+`IRProgram`, permitiendo construir la representación intermedia completa
+antes de imprimirla.
 
 ## Propiedad de memoria
 
@@ -464,13 +501,18 @@ Los resultados obtenidos son:
 
 ```text
 Pruebas públicas P07:         30/30
-Pruebas propias de IR:         5/5
+Pruebas propias de IR:          5/5
 Pruebas públicas P06:         24/24
 Pruebas públicas P05:         24/24
 Pruebas de regresión lexer:   23/23
-Pruebas unitarias:             4/4
-Pruebas propias semánticas:    7/7
+Pruebas unitarias:              4/4
+Pruebas propias semánticas:     7/7
+-----------------------------------
+Total:                      117/117
 ```
+
+Todos los conjuntos incluidos en `make test-all` finalizaron correctamente,
+sin pruebas fallidas.
 
 Las pruebas públicas de P07 verifican:
 
@@ -572,6 +614,25 @@ ERROR SUMMARY: 0 errors from 0 contexts
 
 No se detectaron fugas ni errores de memoria en los programas probados, tanto en entradas válidas como en entradas con errores semánticos.
 
+## Alcance y limitaciones
+
+La implementación cumple con el alcance establecido para la Práctica 7.
+
+En esta versión del compilador:
+
+- no se ejecutan los programas MiniC;
+- no se implementa un intérprete ni una máquina virtual;
+- no se genera código ensamblador;
+- no se realiza asignación de registros;
+- no se construye explícitamente un grafo de flujo de control;
+- no se realizan optimizaciones sobre la IR;
+- no se realiza un análisis de inicialización definida;
+- no se comprueban errores de ejecución como la división entre cero
+  o la terminación de los ciclos.
+
+La representación intermedia generada podrá utilizarse en las siguientes
+etapas del compilador.
+
 ## Importante
 
 - Se conservan las funcionalidades desarrolladas hasta la Práctica 6.
@@ -600,6 +661,9 @@ make clean
 make
 make test-all
 make clean
+find tests -type d -name '__pycache__' -prune -exec rm -rf {} +
 ```
 
-Esto permite comprobar las pruebas de la implementación actual y eliminar los ejecutables generados durante la compilación.
+Esto permite comprobar las pruebas de la implementación actual y eliminar
+los ejecutables y archivos temporales generados durante la compilación
+y ejecución de las pruebas.
